@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinalizaí: aprenda Libras com a webcam</title>
+<meta name="description" content="Aprenda o alfabeto e as primeiras palavras da Libras fazendo os sinais na frente da webcam.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%9F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e9aa7">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+</head>
+<body>
+<header>
+  <a class="logo" href="#" data-ir="inicio">Sinaliz<span>aí</span></a>
+  <nav aria-label="Menu">
+    <button data-ir="inicio">Lições</button>
+    <button data-ir="soletrar">Soletrar</button>
+    <button data-ir="treino">Treino livre</button>
+    <button data-ir="relampago">Desafio de 1 minuto</button>
+    <button data-ir="dicionario">Dicionário</button>
+  </nav>
+  <div class="placar">
+    <span id="p-ofensiva" title="Dias seguidos praticando">🔥 0 dias</span>
+    <span id="p-pontos" title="Seus pontos">⭐ 0 pontos</span>
+  </div>
+</header>
+
+<main>
+  <!-- Trilha de lições -->
+  <section id="tela-inicio" class="tela">
+    <div class="boas-vindas">
+      <h1>Bora aprender Libras?</h1>
+      <p>Você faz o sinal na frente da câmera e a gente confere na hora. Uns minutinhos por dia já fazem diferença.</p>
+      <div class="meta-dia"><span id="meta-texto">Meta de hoje: 0 de 30 pontos</span><div class="barra"><i id="meta-barra"></i></div></div>
+    </div>
+    <div class="abas" id="abas" role="group" aria-label="Níveis"></div>
+    <div class="nivel-info" id="nivel-info"></div>
+    <ol id="trilha"></ol>
+  </section>
+
+  <!-- Lição / soletrar / treino / desafio: todos usam a mesma tela -->
+  <section id="tela-licao" class="tela" hidden>
+    <div class="topo-licao">
+      <button id="sair" class="x" aria-label="Sair">✕</button>
+      <div class="barra" aria-hidden="true"><i id="barra-licao"></i></div>
+      <span id="contador-licao"></span>
+    </div>
+    <div class="licao">
+      <div class="moldura">
+        <div class="palco">
+          <video id="video" playsinline muted></video>
+          <canvas id="tela"></canvas>
+          <div id="sem-camera" hidden></div>
+          <div id="leitura" aria-live="polite"></div>
+          <svg class="anel-progresso" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="anel" cx="50" cy="50" r="44"/></svg>
+        </div>
+      </div>
+      <div id="cartao" class="cartao"></div>
+    </div>
+    <div id="rodape" class="rodape"></div>
+    <div id="simulador" class="simulador" hidden>
+      <b>Mão virtual</b> <span>Sem webcam? Escolha um sinal e a mão virtual faz por você.</span>
+      <div id="sim-botoes"></div>
+    </div>
+  </section>
+
+  <!-- Resultado da lição -->
+  <section id="tela-fim" class="tela" hidden></section>
+
+  <!-- Dicionário -->
+  <section id="tela-dicionario" class="tela" hidden>
+    <h1>Dicionário</h1>
+    <p>Todas as letras e palavras do app. Clique em uma para treinar só ela.</p>
+    <div id="grade-sinais" class="grade"></div>
+  </section>
+</main>
+
+<footer>
+  <span>A imagem da sua câmera não sai do seu computador. <a href="index.html">Sobre o Sinalizaí</a></span>
+  <button id="alternar-sim" class="link">Estou sem webcam</button>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

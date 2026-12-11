@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinalizaí: aprenda Libras com a webcam</title>
+<meta name="description" content="Aprenda o alfabeto e as primeiras palavras da Libras fazendo os sinais na frente da câmera. Grátis, direto no navegador, e dá para instalar no celular e no computador.">
+<meta property="og:title" content="Sinalizaí">
+<meta property="og:description" content="Aprenda Libras fazendo os sinais na frente da câmera.">
+<meta property="og:image" content="img/tela-licao.png">
+<link rel="icon" href="img/icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e9aa7">
+<link rel="apple-touch-icon" href="img/icone-192.png">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+<header>
+  <a class="logo" href="index.html">Sinaliz<span>aí</span></a>
+  <nav aria-label="Menu">
+    <a href="#como">Como funciona</a>
+    <a href="#recursos">O que tem</a>
+    <a href="#escolas">Para escolas</a>
+  </nav>
+  <div class="placar"><a class="botao pri" href="app.html">Abrir o app</a></div>
+</header>
+
+<main>
+  <section class="heroi">
+    <div>
+      <span class="etiqueta">Grátis · sem cadastro</span>
+      <h1>Aprenda Libras <em>com as suas mãos</em></h1>
+      <p class="grande">Você faz o sinal na frente da câmera e o Sinalizaí confere na hora. O alfabeto inteiro, palavras do dia a dia e até o seu nome soletrado.</p>
+      <div class="acoes">
+        <a class="botao pri" href="app.html">Começar agora</a>
+        <button class="botao" id="instalar" hidden>Instalar no aparelho</button>
+      </div>
+      <p class="miudo" id="instalar-ajuda"></p>
+    </div>
+    <img src="img/tela-licao.png" alt="Tela de uma lição: a câmera mostra a mão e, ao lado, o desenho do sinal">
+  </section>
+
+  <section class="secao" id="como">
+    <h2>Como funciona</h2>
+    <div class="passos">
+      <div><b>Veja o sinal</b>Cada letra e palavra vem com um desenho e uma dica simples de como fazer.</div>
+      <div><b>Faça na câmera</b>Mostre a mão para a webcam. O app enxerga os seus dedos e diz o que está vendo.</div>
+      <div><b>Segure e pronto</b>Acertou? O círculo fica verde, você ganha pontos e passa para o próximo.</div>
+    </div>
+  </section>
+
+  <section class="secao" id="recursos">
+    <h2>O que tem dentro</h2>
+    <div class="recursos">
+      <div><span>🔤</span><b>Alfabeto completo</b>De A a Z, mais o Ç, incluindo as letras com movimento (H, J, Z e Ç).</div>
+      <div><span>💬</span><b>10 palavras em sinal</b>OI, TCHAU, SIM, NÃO, VEM, BRINCAR, AVIÃO, MAIS OU MENOS, EU TE AMO e JOIA.</div>
+      <div><span>✍️</span><b>Soletrar</b>Forme palavras letra por letra. Dá para soletrar até o seu nome.</div>
+      <div><span>🏆</span><b>5 níveis, 60 lições</b>Do bem fácil ao nível mestre, com estrelas, provas, meta do dia e sequência de dias praticando.</div>
+      <div><span>⏱️</span><b>Desafio de 1 minuto</b>Quantos sinais você consegue fazer em 60 segundos?</div>
+      <div><span>🔒</span><b>Sua imagem fica com você</b>O reconhecimento roda dentro do navegador. Nada da câmera vai para a internet.</div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="dupla">
+      <img src="img/tela-soletrar.png" alt="Tela de soletrar com a palavra EDUARDO">
+      <div>
+        <h2 style="text-align:left">Instale como um aplicativo</h2>
+        <p>Não precisa de loja de aplicativos. Abra o site e instale direto pelo navegador:</p>
+        <ul>
+          <li><b>Computador (Chrome ou Edge):</b> clique no botão <i>Instalar no aparelho</i> ou no ícone de instalar na barra de endereço.</li>
+          <li><b>Android:</b> menu ⋮ do Chrome e depois <i>Instalar app</i>.</li>
+          <li><b>iPhone:</b> no Safari, toque em Compartilhar e depois em <i>Adicionar à Tela de Início</i>.</li>
+        </ul>
+        <p>Depois ele abre sozinho, com ícone próprio, como qualquer outro app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="escolas">
+    <div class="faixa">
+      <div>
+        <h2>Para escolas e empresas</h2>
+        <p>Quer usar o Sinalizaí com uma turma ou em um treinamento de atendimento acessível? Dá para montar lições sob medida, com as palavras que vocês mais usam.</p>
+      </div>
+      <a class="botao" href="app.html">Experimentar</a>
+    </div>
+  </section>
+
+  <section class="secao">
+    <h2>Sobre a Libras</h2>
+    <p style="max-width:760px;margin:0 auto;text-align:center">A Língua Brasileira de Sinais é reconhecida por lei como meio de comunicação da comunidade surda no Brasil. O azul-turquesa deste site é a cor da causa surda, lembrada todo ano no Setembro Azul. O Sinalizaí é um primeiro passo para aprender. Para ir além, procure cursos e pessoas surdas da sua cidade.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Sinalizaí · aprenda Libras com as suas mãos</span>
+  <a href="app.html">Abrir o app</a>
+</footer>
+
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  // botão de instalar (Chrome, Edge e Android avisam quando dá para instalar)
+  let pedido = null;
+  const botao = document.getElementById('instalar'), ajuda = document.getElementById('instalar-ajuda');
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; botao.hidden = false; });
+  botao.addEventListener('click', async () => { if (!pedido) return; pedido.prompt(); await pedido.userChoice; pedido = null; botao.hidden = true; });
+  addEventListener('appinstalled', () => { ajuda.textContent = 'Instalado! Procure o Sinalizaí nos seus aplicativos.'; });
+  if (/iphone|ipad/i.test(navigator.userAgent)) ajuda.textContent = 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".';
+</script>
+</body>
+</html>
