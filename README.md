@@ -4,7 +4,7 @@ App web para **aprender Libras com a webcam**, no estilo Duolingo: você faz o s
 
 - **O alfabeto inteiro**: de A a Z, mais o Ç. As letras com movimento (H, J, Z, Ç) também contam
 - **10 palavras em sinal**: OI, TCHAU, SIM, NÃO, VEM, BRINCAR, AVIÃO, MAIS OU MENOS, EU TE AMO e JOIA/LEGAL
-- **Soletrar**: 18 palavras para soletrar letra por letra (SOL, CASA, GATO, ESCOLA, BRASIL, PALHAÇO…) e um campo para soletrar qualquer palavra, como o seu nome
+- **Soletrar**: dezenas de palavras para soletrar letra por letra (SOL, CASA, GATO, ESCOLA, BRASIL, PALHAÇO…) e um campo para soletrar qualquer palavra, como o seu nome
 - **5 níveis com 12 lições cada** (60 no total), do fácil ao muito difícil. Cada nível termina com uma prova que libera o próximo:
   1. *Primeiros passos* (fácil): 2 sinais por lição, sempre com desenho
   2. *Avançando* (médio): letras difíceis e com movimento, dica só se pedir
@@ -30,7 +30,11 @@ App web para **aprender Libras com a webcam**, no estilo Duolingo: você faz o s
 O navegador só libera a câmera em um endereço `http://localhost` ou `https://`, por isso não dá para abrir o `index.html` com dois cliques.
 
 - **Windows:** dê dois cliques em `INICIAR.bat` (usa o Python que você já tem).
-- **Qualquer sistema:** dentro da pasta, rode `python -m http.server 8000` e abra <http://localhost:8000>.
+- **Mac:** o macOS bloqueia arquivos baixados da internet ("A Apple não pôde verificar…"). Use um destes jeitos:
+  - **Pelo Terminal (mais fácil):** abra o app **Terminal**, digite `bash` e um espaço, arraste o arquivo `INICIAR.command` para dentro da janela e aperte **Enter**.
+  - **Liberando o arquivo:** tente abrir o `INICIAR.command` uma vez e clique em **OK**. Depois vá em **Ajustes do Sistema > Privacidade e Segurança**, role até o fim e clique em **Abrir Mesmo Assim**.
+  - Quando o navegador pedir a câmera, clique em **Permitir**. Se a câmera continuar bloqueada, o próprio app mostra o passo a passo para o Chrome e o Safari.
+- **Qualquer sistema:** dentro da pasta, rode `python -m http.server 8000 --bind 127.0.0.1` e abra <http://localhost:8000>.
 - **Sem webcam:** abra <http://localhost:8000/app.html?sim> ou clique em *Estou sem webcam* no rodapé.
 
 Precisa de internet na primeira vez para baixar o MediaPipe (reconhecimento de mãos do Google).
