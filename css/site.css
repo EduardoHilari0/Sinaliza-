@@ -1,0 +1,29 @@
+/* Página de apresentação (usa as mesmas cores do app) */
+.site main{max-width:1100px}
+.site header nav a{color:var(--suave);text-decoration:none;padding:8px 12px;border-radius:10px}
+.site header nav a:hover{background:var(--suave-fundo);color:var(--texto)}
+.botao{display:inline-block;text-decoration:none;border-radius:12px;padding:12px 24px;font-weight:600;border:2px solid var(--borda);background:#fff;color:var(--texto)}
+.botao.pri{background:var(--verde);border-color:var(--verde);color:#fff;box-shadow:0 3px 0 var(--verde-escuro)}
+.heroi{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:30px 0 50px}
+.heroi h1{font-size:46px;line-height:1.1;margin-bottom:14px}
+.heroi h1 em{color:var(--coral)}
+.heroi p.grande{font-size:20px;color:#4a4b5e}
+.heroi .acoes{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px}
+.heroi img{width:100%;border-radius:18px;border:6px solid #fff;box-shadow:0 2px 0 var(--borda),0 18px 40px #0000001a;transform:rotate(1deg)}
+.miudo{font-size:14px;color:var(--suave)}
+.secao{padding:40px 0;border-top:1px dashed var(--borda)}
+.secao h2{font-size:30px;text-align:center;margin-bottom:24px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:p}
+.passos div,.recursos div{background:var(--folha);border:1px solid var(--borda);border-radius:16px;padding:22px}
+.passos div::before{counter-increment:p;content:counter(p);display:grid;place-content:center;width:42px;height:42px;border-radius:50%;background:var(--amarelo);font:700 20px Georgia,serif;color:var(--tinta);margin-bottom:10px}
+.passos b,.recursos b{display:block;font-size:18px;color:var(--tinta);margin-bottom:4px}
+.recursos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.recursos span{font-size:28px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.dupla img{width:100%;border-radius:16px;border:6px solid #fff;box-shadow:0 12px 30px #00000014}
+.faixa{background:var(--coral);color:#fff;border-radius:20px;padding:30px 34px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.faixa h2{color:#fff;text-align:left;margin:0 0 6px}
+.faixa p{color:#ffffffde;margin:0;max-width:640px}
+.faixa .botao{margin-left:auto}
+#instalar-ajuda{margin-top:8px}
+@media (max-width:860px){.heroi,.dupla{grid-template-columns:1fr}.passos{grid-template-columns:1fr}.heroi h1{font-size:36px}}

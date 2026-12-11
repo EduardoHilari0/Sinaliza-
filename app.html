@@ -82,7 +82,20 @@
   <button id="alternar-sim" class="link">Estou sem webcam</button>
 </footer>
 
+<script>
+  // Aberto direto pelo arquivo (file://): o navegador não deixa o app nem a câmera funcionarem assim.
+  if (location.protocol === 'file:') document.addEventListener('DOMContentLoaded', () => {
+    const mac = /Mac/.test(navigator.userAgent), win = /Windows/.test(navigator.userAgent);
+    document.body.innerHTML = '<main class="aviso-arquivo"><h1>Quase lá!</h1>' +
+      '<p>Você abriu o Sinalizaí direto pelo arquivo, e assim o navegador não libera a câmera.</p>' +
+      '<p><b>Jeito mais fácil:</b> use o link do site do Sinalizaí na internet.</p>' +
+      (mac ? '<p><b>No Mac, sem internet:</b> abra o app <b>Terminal</b>, digite <code>bash</code> e um espaço, arraste o arquivo <b>INICIAR.command</b> para dentro da janela e aperte <b>Enter</b>.</p>'
+           : win ? '<p><b>No Windows:</b> dê dois cliques no arquivo <b>INICIAR.bat</b>, dentro da pasta do Sinalizaí.</p>'
+           : '<p>Dentro da pasta do Sinalizaí, rode <code>python3 -m http.server 8000</code> e abra <b>http://localhost:8000</b>.</p>') +
+      '</main>';
+  });
+</script>
 <script type="module" src="js/app.js"></script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
